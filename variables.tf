@@ -23,6 +23,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.security_center_subscription_pricings : (
+        contains(["Free", "Standard"], v.tier)
+      )
+    ])
+    error_message = "must be one of: Free, Standard"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.security_center_subscription_pricings : (
         v.resource_type == null || (contains(["AI", "Api", "AppServices", "ContainerRegistry", "KeyVaults", "KubernetesService", "SqlServers", "SqlServerVirtualMachines", "StorageAccounts", "VirtualMachines", "Arm", "Dns", "OpenSourceRelationalDatabases", "Containers", "CosmosDbs", "CloudPosture"], v.resource_type))
       )
     ])
@@ -44,6 +52,5 @@ EOT
     ])
     error_message = "must not be empty or only whitespace"
   }
-  # Note: 1 additional provider-side validator is enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
