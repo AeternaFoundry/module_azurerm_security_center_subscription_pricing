@@ -12,5 +12,15 @@ resource "azurerm_security_center_subscription_pricing" "security_center_subscri
       name                            = extension.value.name
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 

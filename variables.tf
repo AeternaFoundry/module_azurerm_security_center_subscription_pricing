@@ -9,6 +9,11 @@ Optional:
     - extension (block):
         - additional_extension_properties (optional)
         - name (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -19,6 +24,12 @@ EOT
       additional_extension_properties = optional(map(string))
       name                            = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
