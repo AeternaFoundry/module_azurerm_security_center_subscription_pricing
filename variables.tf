@@ -37,7 +37,7 @@ EOT
         contains(["Free", "Standard"], v.tier)
       )
     ])
-    error_message = "must be one of: Free, Standard"
+    error_message = "must be one of: \"Free\", \"Standard\""
   }
   validation {
     condition = alltrue([
@@ -45,7 +45,7 @@ EOT
         v.resource_type == null || (contains(["AI", "Api", "AppServices", "ContainerRegistry", "KeyVaults", "KubernetesService", "SqlServers", "SqlServerVirtualMachines", "StorageAccounts", "VirtualMachines", "Arm", "Dns", "OpenSourceRelationalDatabases", "Containers", "CosmosDbs", "CloudPosture"], v.resource_type))
       )
     ])
-    error_message = "must be one of: AI, Api, AppServices, ContainerRegistry, KeyVaults, KubernetesService, SqlServers, SqlServerVirtualMachines, StorageAccounts, VirtualMachines, Arm, Dns, OpenSourceRelationalDatabases, Containers, CosmosDbs, CloudPosture"
+    error_message = "must be one of: \"AI\", \"Api\", \"AppServices\", \"ContainerRegistry\", \"KeyVaults\", \"KubernetesService\", \"SqlServers\", \"SqlServerVirtualMachines\", \"StorageAccounts\", \"VirtualMachines\", \"Arm\", \"Dns\", \"OpenSourceRelationalDatabases\", \"Containers\", \"CosmosDbs\", \"CloudPosture\""
   }
   validation {
     condition = alltrue([
